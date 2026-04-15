@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iness ❤️ Love Levels - BY HAITAM LOVE YOUU</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Orbitron:wght@400;700;900&family=Pacifico&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(-45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            background-size: 600% 600%;
+            animation: gradientShift 20s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: floatHearts 8s infinite linear;
+            color: #ff69b4;
+        }
+
+        @keyframes floatHearts {
+            0% { 
+                transform: translateY(100vh) rotate(0deg) scale(0.5); 
+                opacity: 0; 
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(-100px) rotate(720deg) scale(1); 
+                opacity: 0; 
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.5em, 8vw, 5em);
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 4px 4px 0px rgba(0,0,0,0.5), 0 0 30px #ff1493;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+            letter-spacing: 3px;
+        }
+
+        @keyframes titleGlow {
+            0% { 
+                text-shadow: 4px 4px 0px rgba(0,0,0,0.5), 0 0 20px #ff6b6b, 0 0 40px #ff1493;
+                transform: scale(1);
+            }
+            100% { 
+                text-shadow: 4px 4px 0px rgba(0,0,0,0.5), 0 0 40px #ff6b6b, 0 0 60px #ff1493;
+                transform: scale(1.05);
+            }
+        }
+
+        .love-level {
+            display: none;
+            text-align: center;
+            animation: levelSlide 1s ease-out;
+            min-height: 70vh;
+            padding: 40px 20px;
+        }
+
+        .love-level.active {
+            display: block;
+        }
+
+        @keyframes levelSlide {
+            0% { 
+                opacity: 0; 
+                transform: translateY(100px) scale(0.9); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .level-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2em, 6vw, 4em);
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #fff, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        .love-photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid rgba(255,255,255,0.3);
+            box-shadow: 
+                0 0 50px rgba(255,20,147,0.6),
+                inset 0 0 50px rgba(255,255,255,0.2);
+            margin: 30px auto;
+            animation: photoFloat 6s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .love-photo:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 
+                0 0 80px rgba(255,20,147,0.8),
+                inset 0 0 80px rgba(255,255,255,0.4);
+        }
+
+        @keyframes photoFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .love-message {
+            font-size: clamp(1.2em, 4vw, 1.8em);
+            line-height: 1.6;
+            margin: 40px 0;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .love-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .fact {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .fact:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255,255,255,0.25);
+            box-shadow: 0 20px 40px rgba(255,107,107,0.3);
+        }
+
+        .fact-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5em;
+            color: #ffd700;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            margin: 30px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ff1493, #ffd700);
+            width: 0%;
+            transition: width 1s ease-out;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #ff1493;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '♥';
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            animation: heartBeat 1s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.3); }
+        }
+
+        .btn-next {
+            background: linear-gradient(45deg, #ff6b6b, #ff1493, #ff69b4);
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.6em;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Comic Neue', cursive;
+            font-weight: bold;
+            box-shadow: 0 15px 35px rgba(255,107,107,0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 20px;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(255,107,107,0.6);
+        }
+
+        .final-btn {
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #fff176);
+            color: #333 !important;
+            font-size: 2em !important;
+            padding: 25px 60px !important;
+        }
+
+        @media (max-width: 768px) {
+            .love-photo { width: 250px; height: 250px; }
+            .love-message { font-size: 1.1em; padding: 20px; }
+            .fact { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="hearts"></div>
+
+    <div class="container">
+        <!-- LEVEL 1 -->
+        <div class="love-level active" id="level1">
+            <h1> TA ILA MCHITI REMEMBER ME BABE THIS WAY</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 25%;"></div>
+            </div>
+            <div class="level-title">Level 1: First Sight 💘</div>
+            <img src="image.png" 
+                 alt="Iness - My Everything" class="love-photo">
+            <div class="love-message">
+                The moment I saw you, my heart said: <br><br>
+                <strong>"GAME OVER for single life! 🎮"</strong><br><br>
+                You're more beautiful than any sunset, any song, any dream!
+            </div>
+            <button class="btn-next" onclick="nextLevel(2)">Level Up! →</button>
+        </div>
+
+        <!-- LEVEL 2 -->
+        <div class="love-level" id="level2">
+            <h1>🎮 INESS LOVE LEVELS 🎮</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress2"></div>
+            </div>
+            <div class="level-title">Level 2: Heart Captured 💖</div>
+            <img src="1000110041.jpg" 
+                 alt="Iness - My Everything" class="love-photo">
+            <div class="love-message">
+                You stole my heart so fast, I didn't even see it coming! <br><br>
+                Now I wake up smiling, go to bed dreaming, and spend every day loving you more!
+            </div>
+            <div class="love-facts">
+                <div class="fact">
+                    <span class="fact-number">1️⃣</span>
+                    Favorite smile in the world
+                </div>
+                <div class="fact">
+                    <span class="fact-number">2️⃣</span>
+                    Best hug ever
+                </div>
+                <div class="fact">
+                    <span class="fact-number">3️⃣</span>
+                    My sunshine ☀️
+                </div>
+            </div>
+            <button class="btn-next" onclick="nextLevel(3)">Level Up! →</button>
+        </div>
+
+        <!-- LEVEL 3 -->
+        <div class="love-level" id="level3">
+            <h1>🎮 INESS LOVE LEVELS 🎮</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress3"></div>
+            </div>
+            <div class="level-title">Level 3: Soulmate Unlocked 👫</div>
+            <img src="1000110042.jpg" 
+                 alt="Iness - My Everything" class="love-photo">
+<div class="love-message">
+    You're not just my girlfriend... <br><br>
+    
+    You're my <strong>BEST FRIEND</strong> 💕<br>
+    My <strong>HBIBA DIYALI</strong> 🌍<br>
+    My <strong>FOREVER HOME</strong> 🏠<br>
+    My <strong>SUNSHINE</strong> ☀️<br>
+    My <strong>FAVORITE STAR</strong> 🌟<br>
+    My <strong>SWEETEST TREAT</strong> 🎂<br>
+    My <strong>HAPPINESS SOURCE</strong> 😂<br>
+    My <strong>COMFORT ZONE</strong> 🤗<br>
+    My <strong>PERFECT KISS</strong> 💋<br>
+    My <strong>FAVORITE SONG</strong> 🎶<br><br>
+    
+    My <strong>RAINBOW</strong> 🌈<br>
+    My <strong>QUEEN</strong> 👑<br>
+    My <strong>SUPERHERO</strong> 🦸‍♀️<br>
+    My <strong>FAVORITE STORY</strong> 📚<br>
+    My <strong>DREAM GIRL</strong> 🌙<br>
+    My <strong>TREASURE</strong> 💎<br>
+    My <strong>SPACE ADVENTURE</strong> 🚀<br>
+    
+    My <strong>PRETTIEST FLOWER</strong> 🌺<br>
+    My <strong>DANCE PARTNER</strong> 🕺💃<br>
+    My <strong>FAVE NOTIFICATION</strong> 📱<br>
+    My <strong>BEST ALARM</strong> ⏰<br>
+    My <strong>FOREVER</strong> ♾️<br>
+    My <strong>OCEAN WAVES</strong> 🌊<br>
+    My <strong>BEST GIFT</strong> 🎁<br><br>
+ 
+    My <strong>L9LYBBB DIYALI</strong> 🍫<br>
+    My <strong>MIDNIGHT CHATS</strong> 🌙<br>
+    My <strong>BEDTIME STORY</strong> 📖<br>
+    My <strong>SWEET DREAMS</strong> 💤<br>
+    My <strong>SUNRISE</strong> 🌅<br>
+    My <strong>WISH UPON STAR</strong> ⭐<br>
+    My <strong>HEARTBEAT</strong> ❤️<br>
+    My <strong>KBIDAA DIYALI</strong> 🫶<br>
+    My <strong>HBIBA DIYALI</strong> 👫<br><br>
+    
+    <strong>I CHOOSE YOU EVERY SINGLE DAY!</strong> 😍♾️💖
+</div> 
+            <div class="love-facts">
+                <div class="fact">
+                    <span class="fact-number">🔥</span>
+                    Hotter than summer
+                </div>
+                <div class="fact">
+                    <span class="fact-number">⭐</span>
+                    Brighter than all the stars
+                </div>
+                <div class="fact">
+                    <span class="fact-number">🎵</span>
+                    Better than my favorite song
+                </div>
+            </div>
+            <button class="btn-next" onclick="nextLevel(4)">MAX LEVEL! →</button>
+        </div>
+
+        <!-- FINAL LEVEL -->
+        <div class="love-level" id="level4">
+            <h1>🎮 MAX LOVE LEVEL ACHIEVED! 🏆</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            <div class="level-title" style="font-size: clamp(2.5em, 8vw, 5em);">ETERNAL LOVE ♾️💖</div>
+            <img src="1000110043.jpg" 
+                 alt="Iness - My Everything" class="love-photo">
+            <div class="love-message" style="font-size: clamp(1.4em, 5vw, 2em);">
+                <strong>INESS,</strong><br><br>
+                You're my <em>everything</em>. My past, present, future.<br>
+                I love your laugh, your eyes, your heart, your everything.<br><br>
+                <span style="font-size: 3em; color: #ffd700;">I LOVE YOU MORE THAN WORDS! 😍💕</span><br><br>
+                Forever yours,<br>
+                <span style="font-family: 'Pacifico', cursive; font-size: 2em;">Your HBIBA ILA KNT MZL ❤️</span>
+            </div>
+            <button class="btn-next final-btn" onclick="restartGame()">Play Again? 💕</button>
+        </div>
+    </div>
+
+    <script>
+        let currentLevel = 1;
+        const totalLevels = 4;
+
+        // Floating hearts background
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            const hearts = ['💖', '💕', '💗', '💓', '💞', '💝', '🧡'];
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 18) + 'px';
+            document.getElementById('hearts').appendChild(heart);
+
+            setTimeout(() => heart.remove(), 10000);
+        }
+
+        setInterval(createHeart, 400);
+
+        function nextLevel(level) {
+            document.querySelectorAll('.love-level').forEach(lvl => {
+                lvl.classList.remove('active');
+            });
+            document.getElementById(`level${level}`).classList.add('active');
+            currentLevel = level;
+            
+            // Update progress bars
+            document.querySelectorAll('.progress-fill').forEach((bar, index) => {
+                if (index + 1 <= level) {
+                    bar.style.width = (100 / totalLevels * (index + 1)) + '%';
+                }
+            });
+        }
+
+        function restartGame() {
+            currentLevel = 1;
+            document.querySelectorAll('.love-level').forEach(lvl => {
+                lvl.classList.remove('active');
+            });
+            document.getElementById('level1').classList.add('active');
+            document.querySelectorAll('.progress-fill').forEach(bar => {
+                bar.style.width = '25%';
+            });
+        }
+
+        // Interactive facts hover effect
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.fact').forEach(fact => {
+                fact.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.1) rotate(3deg)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 300);
+                });
+            });
+
+        // Photo click effect
+        document.querySelectorAll('.love-photo').forEach(photo => {
+            photo.addEventListener('click', function() {
+                this.style.transform = 'scale(1.2) rotate(10deg)';
+                this.style.filter = 'brightness(1.3) saturate(1.5)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                    this.style.filter = '';
+                }, 500);
+            });
+        });
+    });
+
+    </script>
+</body>
+</html>
